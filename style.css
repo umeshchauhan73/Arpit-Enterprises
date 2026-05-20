@@ -1,0 +1,353 @@
+/* Styling System Configuration */
+:root {
+    --primary: #f2a900;       /* High-Visibility Construction Amber */
+    --dark: #111111;          /* Deep Carbon Structural Hue */
+    --surface: #1e1e1e;       /* Matte Slate Accent */
+    --light-bg: #f9f9f9;      /* Off-White Clean Background */
+    --text-dark: #222222;     /* Body Reading Text Color */
+    --text-muted: #666666;    /* Secondary Details Text */
+    --white: #ffffff;
+    --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* Navigational Architecture */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: var(--dark);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 2000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.logo {
+    color: var(--white);
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 1.5px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+}
+
+.nav-links li a {
+    color: #cccccc;
+    text-decoration: none;
+    padding: 8px 16px;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: var(--transition);
+    border-radius: 4px;
+}
+
+.nav-links li a:hover, .nav-links li a.active {
+    color: var(--dark);
+    background-color: var(--primary);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* Single-Page Component Rendering Matrix */
+.page-section {
+    padding: 120px 8% 80px 8%;
+    min-height: calc(100vh - 60px);
+    transition: var(--transition);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Home Section Layout */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), 
+                url('https://unsplash.com') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+}
+
+.hero-content h1 {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #dddddd;
+    max-width: 750px;
+    margin: 0 auto 35px auto;
+}
+
+.hero-cta {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Buttons Styling */
+.btn {
+    padding: 14px 32px;
+    border: none;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    border-radius: 4px;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--dark);
+}
+
+.btn-primary:hover {
+    background-color: var(--white);
+    color: var(--dark);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+}
+
+.btn-secondary:hover {
+    background-color: var(--white);
+    color: var(--dark);
+}
+
+/* Common Layout Containers */
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+h2 {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 45px;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 50px;
+    height: 5px;
+    background-color: var(--primary);
+}
+
+.section-subtitle {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-top: -30px;
+    margin-bottom: 45px;
+}
+
+/* About Layout Matrix */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.about-text h3, .about-specs h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.about-specs {
+    background-color: var(--light-bg);
+    padding: 30px;
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+}
+
+.about-specs ul {
+    list-style: none;
+}
+
+.about-specs ul li {
+    padding: 10px 0;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 14px;
+}
+
+.about-specs ul li:last-child {
+    border-bottom: none;
+}
+
+/* Services Structured Grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background-color: var(--light-bg);
+    padding: 45px 35px;
+    border-radius: 4px;
+    border-bottom: 3px solid transparent;
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.card-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* Contact Area Grid Map */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 50px;
+}
+
+.contact-info h3 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.contact-info p {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    font-size: 15px;
+    background-color: var(--light-bg);
+    transition: var(--transition);
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: var(--white);
+}
+
+/* Footer Processing */
+footer {
+    background-color: var(--dark);
+    color: #777777;
+    padding: 25px 8%;
+    text-align: center;
+    font-size: 13px;
+    border-top: 1px solid #222222;
+}
+
+/* Mobile Screen Fluid Adaptation overrides */
+@media (max-width: 900px) {
+    .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background-color: var(--dark);
+        padding: 20px;
+        border-top: 1px solid #222222;
+    }
+
+    .nav-links.mobile-active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+    
+    .hero-cta {
+        flex-direction: column;
+    }
+}
